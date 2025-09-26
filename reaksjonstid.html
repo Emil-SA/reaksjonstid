@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container{
+        display: grid;
+        grid-template-columns: auto auto auto auto auto;
+        text-align: center;
+        justify-items: center;
+
+        
+    }
+    .circle{
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        margin: 1px;
+        
+    }
+    .inactivecircle{
+        background-color: black;
+    }
+    .activecircle{
+        background-color: yellow;
+    }
+</style>
+<body>
+    <div id="app"></div>
+   
+    <script>
+    let circles = []
+    let html= "";
+    let ballAmount = 24
+    let randomC;
+    let startTime;
+    let finishTime;
+    let spentMilliSeconds;
+    let spentSeconds = 0;
+    makeCircles()
+    drawView()
+    document.getElementById("result").innerHTML = spentSeconds;
+    function makeCircles(){
+        for(i = 0; i <= ballAmount; i++){
+            circles.push(i)
+            /* console.log(circles) */
+        }
+    }
+
+    function drawView(){
+      document.getElementById('app').innerHTML = /*html*/ `
+      <button onclick="skillTest()">start</button>
+      <div id="result"></div>
+      <div class="container">
+        
+        ${drawCircles()}
+      </div>
+            
+    `}
+    function drawCircles(){
+        for(i = 0;i < circles.length; i++){
+            html += `<div id=${circles[i]} class="circle inactivecircle"></div>`;
+            
+        }
+        return html
+    }
+    
+    function skillTest(){
+        if(document.querySelectorAll(".activecircle").length == 0){
+        let i = Math.floor(Math.random()* circles.length);
+        randomC = circles[i];
+        document.getElementById(circles[i]).classList.add("activecircle")
+        document.getElementById(circles[i]).classList.remove("inactivecircle")
+        document.getElementById(circles[i]).addEventListener('click',handleClick);
+        startTime = new Date().getTime();}
+
+
+            
+        
+    }
+    function handleClick(){
+        document.getElementById(randomC).classList.add("inactivecircle")
+        document.getElementById(randomC).classList.remove("activecircle")
+        document.getElementById(randomC).removeEventListener('click',handleClick);
+        finishTime = new Date().getTime();
+        spentMilliSeconds = Math.floor(finishTime - startTime);
+        spentSeconds = spentMilliSeconds / 1000;
+        document.getElementById("result").innerHTML = spentSeconds;
+        skillTest();
+        console.log(spentSeconds);
+        
+    }
+
+    
+
+     
+    </script>
+</body>
+</html>
